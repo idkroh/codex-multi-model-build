@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Review request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["review_id", "review_type", "original_requirement", "contract", "architecture_context", "diff", "quality_gates", "expected_response"],
+  "properties": {
+    "review_id": {"type": "string"},
+    "review_type": {"type": "string", "enum": ["general", "security", "architecture"]},
+    "original_requirement": {"type": "string"},
+    "contract": {"type": "object"},
+    "architecture_context": {"type": "array", "items": {"type": "string"}},
+    "diff": {"type": "string"},
+    "quality_gates": {"type": "object"},
+    "expected_response": {"type": "string", "enum": ["review-response"]}
+  }
+}

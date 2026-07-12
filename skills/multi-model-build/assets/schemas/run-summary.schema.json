@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Run summary",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "status", "mode", "repository", "base_commit", "models", "changed_files", "quality_gates", "review", "unresolved_issues"],
+  "properties": {
+    "run_id": {"type": "string"},
+    "status": {"type": "string", "enum": ["success", "failed", "blocked", "partial", "prepared", "running"]},
+    "mode": {"type": "string"},
+    "repository": {"type": "string"},
+    "base_commit": {"type": "string"},
+    "models": {"type": "object"},
+    "changed_files": {"type": "array", "items": {"type": "string"}},
+    "quality_gates": {"type": "object"},
+    "review": {"type": "object"},
+    "unresolved_issues": {"type": "array", "items": {"type": "string"}}
+  }
+}

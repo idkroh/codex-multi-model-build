@@ -1,0 +1,4 @@
+interface:
+  display_name: "Multi-Model Build"
+  short_description: "Orchestrate Grok builds with Claude review"
+  default_prompt: "Use $multi-model-build to implement this change with Grok execution, Claude review, and Codex-controlled quality gates."

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Codex finding decisions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["review_id", "authority", "decisions"],
+  "properties": {
+    "review_id": {"type": "string"},
+    "authority": {"type": "string", "enum": ["active-codex-session"]},
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["finding_id", "decision", "rationale", "blocks_completion"],
+        "properties": {
+          "finding_id": {"type": "string"},
+          "decision": {"type": "string", "enum": ["accept", "reject", "merge", "reframe"]},
+          "rationale": {"type": "string", "minLength": 1},
+          "blocks_completion": {"type": "boolean"},
+          "correction_task_id": {"type": "string"}
+        }
+      }
+    }
+  }
+}

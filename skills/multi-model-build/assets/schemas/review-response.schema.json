@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reviewer findings",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["review_id", "summary", "findings"],
+  "properties": {
+    "review_id": {"type": "string"},
+    "summary": {"type": "string"},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["finding_id", "severity", "category", "classification", "file", "symbol_or_lines", "explanation", "evidence", "impact", "recommended_correction", "blocks_completion"],
+        "properties": {
+          "finding_id": {"type": "string"},
+          "severity": {"type": "string", "enum": ["critical", "high", "medium", "low", "info"]},
+          "category": {"type": "string"},
+          "classification": {"type": "string", "enum": ["confirmed_defect", "likely_risk", "optional_improvement", "style_preference"]},
+          "file": {"type": "string"},
+          "symbol_or_lines": {"type": "string"},
+          "explanation": {"type": "string"},
+          "evidence": {"type": "string"},
+          "impact": {"type": "string"},
+          "recommended_correction": {"type": "string"},
+          "blocks_completion": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

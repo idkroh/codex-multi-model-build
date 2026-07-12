@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Error and recovery action",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["error_code", "category", "message", "recoverable", "recovery_actions"],
+  "properties": {
+    "error_code": {"type": "string"},
+    "category": {"type": "string", "enum": ["configuration", "authentication", "provider", "safety", "quality", "stale_state", "unresolved_blockers", "internal"]},
+    "message": {"type": "string"},
+    "recoverable": {"type": "boolean"},
+    "recovery_actions": {"type": "array", "items": {"type": "string"}},
+    "details": {"type": "object"}
+  }
+}

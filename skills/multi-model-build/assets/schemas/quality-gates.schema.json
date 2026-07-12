@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quality gate results",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["overall_status", "results"],
+  "properties": {
+    "overall_status": {"type": "string", "enum": ["passed", "failed", "incomplete"]},
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["gate_id", "argv", "status", "exit_code", "duration_seconds", "output"],
+        "properties": {
+          "gate_id": {"type": "string"},
+          "argv": {"type": "array", "items": {"type": "string"}},
+          "status": {"type": "string", "enum": ["passed", "failed", "unavailable", "skipped", "external_credentials_required"]},
+          "exit_code": {"type": ["integer", "null"]},
+          "duration_seconds": {"type": "number"},
+          "output": {"type": "string"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "allow_billed_api": false,
+  "orchestrator": {
+    "model_prefix": "gpt-5.6",
+    "reasoning_effort": "xhigh"
+  },
+  "providers": {
+    "grok": {
+      "adapter": "grok_cli",
+      "executable": null,
+      "model": "grok-4.5",
+      "auth_method": "oauth",
+      "sandbox": "strict",
+      "permission_mode": "dontAsk",
+      "timeout_seconds": 1800,
+      "max_output_bytes": 2097152,
+      "max_turns": 20,
+      "probe_attempts": 2,
+      "probe_retry_delay_seconds": 0.2,
+      "pass_environment": [
+        "GROK_HOME", "XDG_CONFIG_HOME", "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY",
+        "ALL_PROXY", "http_proxy", "https_proxy", "no_proxy", "all_proxy",
+        "SSL_CERT_FILE", "SSL_CERT_DIR"
+      ]
+    },
+    "claude": {
+      "adapter": "claude_cli",
+      "executable": null,
+      "model": "claude-fable-5",
+      "auth_method": "claude.ai",
+      "timeout_seconds": 600,
+      "max_output_bytes": 2097152,
+      "probe_attempts": 2,
+      "probe_retry_delay_seconds": 0.2,
+      "pass_environment": [
+        "CLAUDE_CONFIG_DIR", "XDG_CONFIG_HOME", "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY",
+        "ALL_PROXY", "http_proxy", "https_proxy", "no_proxy", "all_proxy",
+        "SSL_CERT_FILE", "SSL_CERT_DIR", "NODE_EXTRA_CA_CERTS", "DISABLE_AUTOUPDATER"
+      ]
+    }
+  },
+  "limits": {
+    "implementation_passes": 1,
+    "correction_passes": 2,
+    "provider_attempts_per_pass": 2,
+    "review_passes": 3,
+    "identical_failures": 2,
+    "gate_timeout_seconds": 900,
+    "overall_timeout_seconds": 3600,
+    "provider_context_bytes": 1048576
+  },
+  "security": {
+    "allow_network_commands": false,
+    "allowed_gate_executables": [
+      "git", "python", "python3", "pytest", "node", "npm", "npx", "pnpm",
+      "yarn", "bun", "cargo", "go", "make", "cmake", "mvn", "gradle",
+      "./gradlew", "bundle", "ruby", "rake", "swift", "xcodebuild", "dotnet"
+    ],
+    "denied_executables": [
+      "rm", "sudo", "su", "ssh", "scp", "sftp", "curl", "wget", "nc",
+      "ncat", "telnet", "ftp", "dd", "mkfs", "mount", "umount", "kill",
+      "pkill", "killall", "shutdown", "reboot"
+    ]
+  }
+}
