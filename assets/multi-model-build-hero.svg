@@ -1,0 +1,94 @@
+<svg width="1280" height="640" viewBox="0 0 1280 640" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Codex Multi-Model Build</title>
+  <desc id="desc">One model builds, another reviews, Codex decides what ships.</desc>
+  <defs>
+    <linearGradient id="bg" x1="72" y1="34" x2="1212" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#08101F"/>
+      <stop offset="0.52" stop-color="#111A31"/>
+      <stop offset="1" stop-color="#171126"/>
+    </linearGradient>
+    <radialGradient id="blueGlow" cx="0" cy="0" r="1" gradientTransform="translate(248 150) rotate(41) scale(442 348)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5B8CFF" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#5B8CFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violetGlow" cx="0" cy="0" r="1" gradientTransform="translate(1094 535) rotate(-145) scale(460 330)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C084FC" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#C084FC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="280" y1="0" x2="1015" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5B8CFF"/>
+      <stop offset="0.5" stop-color="#C084FC"/>
+      <stop offset="1" stop-color="#FFB86B"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#000814" flood-opacity="0.5"/>
+    </filter>
+    <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#D7E2FF" stroke-opacity="0.045"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="640" rx="28" fill="url(#bg)"/>
+  <rect width="1280" height="640" rx="28" fill="url(#blueGlow)"/>
+  <rect width="1280" height="640" rx="28" fill="url(#violetGlow)"/>
+  <rect width="1280" height="640" rx="28" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1278" height="638" rx="27" stroke="#DDE7FF" stroke-opacity="0.14" stroke-width="2"/>
+
+  <g opacity="0.8">
+    <circle cx="76" cy="66" r="5" fill="#FF6B6B"/>
+    <circle cx="96" cy="66" r="5" fill="#FFB86B"/>
+    <circle cx="116" cy="66" r="5" fill="#39D98A"/>
+    <path d="M150 66H285" stroke="#DDE7FF" stroke-opacity="0.12" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <text x="72" y="156" fill="#91ADFF" font-size="18" font-weight="700" letter-spacing="4">CODEX SKILL / OPEN SOURCE</text>
+    <text x="72" y="229" fill="#F7FAFF" font-size="60" font-weight="760" letter-spacing="-2">Multi-Model Build</text>
+    <text x="72" y="276" fill="#B8C5E2" font-size="24" font-weight="450">One model builds. Another tries to break it.</text>
+    <text x="72" y="311" fill="#F7FAFF" font-size="24" font-weight="650">Codex decides what ships.</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="72" y="372" width="250" height="136" rx="18" fill="#101C37" stroke="#5B8CFF" stroke-width="2"/>
+    <rect x="389" y="372" width="250" height="136" rx="18" fill="#21182F" stroke="#C084FC" stroke-width="2"/>
+    <rect x="706" y="372" width="250" height="136" rx="18" fill="#2A211A" stroke="#FFB86B" stroke-width="2"/>
+    <rect x="1023" y="372" width="185" height="136" rx="18" fill="#142820" stroke="#39D98A" stroke-width="2"/>
+  </g>
+
+  <path d="M322 440H389M639 440H706M956 440H1023" stroke="url(#line)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M376 433L389 440L376 447M693 433L706 440L693 447M1010 433L1023 440L1010 447" stroke="#DCE6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+    <circle cx="104" cy="405" r="8" fill="#5B8CFF"/>
+    <text x="124" y="411" fill="#91ADFF" font-size="15" font-weight="750" letter-spacing="2">ARCHITECT</text>
+    <text x="100" y="457" fill="#F7FAFF" font-size="27" font-weight="760">CODEX</text>
+    <text x="100" y="486" fill="#AAB8D6" font-size="15">contract + final authority</text>
+
+    <circle cx="421" cy="405" r="8" fill="#C084FC"/>
+    <text x="441" y="411" fill="#D5A6FF" font-size="15" font-weight="750" letter-spacing="2">BUILDER</text>
+    <text x="417" y="457" fill="#F7FAFF" font-size="27" font-weight="760">GROK 4.5</text>
+    <text x="417" y="486" fill="#BFB0CF" font-size="15">isolated + bounded edits</text>
+
+    <circle cx="738" cy="405" r="8" fill="#FFB86B"/>
+    <text x="758" y="411" fill="#FFC98E" font-size="15" font-weight="750" letter-spacing="2">REVIEWER</text>
+    <text x="734" y="457" fill="#F7FAFF" font-size="27" font-weight="760">CLAUDE</text>
+    <text x="734" y="486" fill="#CBB9A8" font-size="15">read-only + independent</text>
+
+    <circle cx="1055" cy="405" r="8" fill="#39D98A"/>
+    <text x="1075" y="411" fill="#74E5B2" font-size="15" font-weight="750" letter-spacing="2">SHIP</text>
+    <text x="1051" y="457" fill="#F7FAFF" font-size="27" font-weight="760">SAFE</text>
+    <text x="1051" y="486" fill="#A7C8B9" font-size="15">gated integration</text>
+  </g>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">
+    <rect x="72" y="558" width="364" height="38" rx="10" fill="#07101F" stroke="#DDE7FF" stroke-opacity="0.12"/>
+    <text x="90" y="582" fill="#798AAE">$</text>
+    <text x="110" y="582" fill="#DDE7FF">Use $multi-model-build to ship this.</text>
+    <text x="1031" y="582" fill="#7385A7">FAIL CLOSED</text>
+    <circle cx="1196" cy="577" r="7" fill="#39D98A"/>
+    <circle cx="1196" cy="577" r="14" fill="#39D98A" opacity="0.18" filter="url(#softGlow)"/>
+  </g>
+</svg>
