@@ -12,7 +12,8 @@ from mmb.config import load_config
 from mmb.errors import MMBError
 from mmb.schema import parse_structured_output, validate
 from mmb.security import (is_sensitive_path, redact, require_secret_free,
-                          validate_argv, validate_changed_paths)
+                          minimal_environment, validate_argv,
+                          validate_changed_paths)
 from mmb.providers.claude_cli import ClaudeCLIAdapter
 
 
@@ -43,6 +44,9 @@ class SecurityAndSchemaTests(unittest.TestCase):
         with self.assertRaises(MMBError):
             validate_argv(["git", "push"], config)
         self.assertEqual(validate_argv(["python3", "-m", "unittest"], config)[0], "python3")
+
+    def test_minimal_environment_prevents_python_bytecode_artifacts(self):
+        self.assertEqual(minimal_environment()["PYTHONDONTWRITEBYTECODE"], "1")
 
     def test_schema_validation_and_wrapped_fallback(self):
         value = {

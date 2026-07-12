@@ -122,7 +122,12 @@ def validate_argv(argv, config):
 def minimal_environment(extra_names=None):
     names = {"HOME", "PATH", "TMPDIR", "LANG", "LC_ALL", "LC_CTYPE", "TERM", "USER", "LOGNAME", "SHELL"}
     names.update(extra_names or [])
-    return {name: os.environ[name] for name in names if name in os.environ}
+    environment = {name: os.environ[name] for name in names if name in os.environ}
+    # Python test and discovery commands must not leave interpreter artifacts in
+    # the isolated clone. Those files are neither user work nor agent work and
+    # would otherwise be mistaken for out-of-scope changes during integration.
+    environment["PYTHONDONTWRITEBYTECODE"] = "1"
+    return environment
 
 
 def provider_environment(provider_name, config):
