@@ -179,12 +179,6 @@ python3 ~/.codex/skills/.system/skill-creator/scripts/quick_validate.py \
 
 The runtime is dependency-free Python. The test suite covers provider probes, malformed structured output, redaction, secret detection, command denial, timeouts, truncation, dirty repositories, protected files, stale fingerprints, scope violations, and bounded-loop termination.
 
-## Share it
-
-The launch artwork is available as [`assets/multi-model-build-social.png`](assets/multi-model-build-social.png), sized for social sharing.
-
-> I built **Codex Multi-Model Build**: a public Codex skill where Grok implements in an isolated clone, Claude independently reviews the diff, and Codex controls every quality gate and the final integration. One model builds. Another tries to break it. Codex decides what ships. 🛡️
-
 ## Contributing and security
 
 Contributions are welcome—start with [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
